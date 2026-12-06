@@ -7,8 +7,6 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
-      minlength: 2,
-      maxlength: 100,
     },
 
     email: {
@@ -22,32 +20,33 @@ const userSchema = new mongoose.Schema(
     password: {
       type: String,
       required: true,
-      select: false,
       minlength: 8,
+      select: false,
     },
 
     role: {
       type: String,
       enum: ["admin", "student"],
       default: "student",
-      required: true,
     },
 
     isActive: {
       type: Boolean,
       default: true,
     },
-  },
-  {
-    timestamps: true,
-  },
-);
 
+    mustChangePassword: {
+      type: Boolean,
+      default: false,
+    },
+  },
+  { timestamps: true },
+);
 
 userSchema.pre("save", async function () {
   if (!this.isModified("password")) return;
 
-  this.password = await bcrypt.hash(this.password, 10);
+  this.password = await bcrypt.hash(this.password, 12);
 });
 
 const User = mongoose.model("User", userSchema);
