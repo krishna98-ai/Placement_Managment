@@ -176,3 +176,36 @@ export const updateStudentAccountStatus = async (studentId, isActive) => {
 
   return user;
 };
+
+
+// Update Student Profile
+export const updateMyProfile = async (userId, profileData) => {
+  const allowedFields = ["phone", "address", "gender"];
+
+  const updates = {};
+
+  for (const field of allowedFields) {
+    if (profileData[field] !== undefined) {
+      updates[field] = profileData[field];
+    }
+  }
+
+  if (Object.keys(updates).length === 0) {
+    throw new Error("No valid profile fields provided");
+  }
+
+  const student = await StudentProfile.findOneAndUpdate(
+    { user: userId },
+    { $set: updates },
+    {
+      new: true,
+      runValidators: true,
+    },
+  );
+
+  if (!student) {
+    throw new Error("Student profile not found");
+  }
+
+  return student;
+};

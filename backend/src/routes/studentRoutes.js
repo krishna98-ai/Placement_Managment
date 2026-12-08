@@ -7,6 +7,7 @@ import {
   updateAcademics,
   updateVerification,
   updateAccountStatus,
+  editMyProfile,
 } from "../controllers/studentController.js";
 
 import { protect, authorize } from "../middleware/authMiddleware.js";
@@ -18,7 +19,7 @@ router.use(protect);
 
 // Student can access only their own profile
 router.get("/me", getMyProfile);
-
+router.patch("/me", authorize("student"), editMyProfile);
 // All routes below require admin role
 router.use(authorize("admin"));
 

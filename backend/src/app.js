@@ -8,6 +8,7 @@ import driveRoutes from "./routes/driveRoutes.js";
 import eligibilityRoutes from "./routes/eligibilityRoutes.js";
 import applicationRoutes from "./routes/applicationRoutes.js";
 import studentImportRoutes from "./routes/studentImportRoutes.js";
+import dashboardRoutes from "./routes/dashboardRoutes.js";
 const app = express();
 
 app.use(
@@ -26,6 +27,7 @@ app.use("/api/drives", driveRoutes);
 app.use("/api/eligibility", eligibilityRoutes);
 app.use("/api/applications", applicationRoutes);
 app.use("/api/import", studentImportRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,

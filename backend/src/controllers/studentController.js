@@ -6,6 +6,7 @@ import {
   updateStudentAcademics,
   updateVerificationStatus,
   updateStudentAccountStatus,
+  updateMyProfile,
 } from "../services/studentService.js";
 
 // Get logged-in student's own profile
@@ -144,6 +145,29 @@ export const updateAccountStatus = async (req, res) => {
     return res.status(status).json({
       success: false,
       message: error.message,
+    });
+  }
+};
+
+
+export const editMyProfile = async (req, res) => {
+  try {
+    const student = await updateMyProfile(req.user.id, req.body);
+
+    return res.status(200).json({
+      success: true,
+      message: "Profile updated successfully",
+      data: student,
+    });
+  } catch (error) {
+    console.error("Profile update error:", error.message);
+
+    const statusCode =
+      error.message === "Student profile not found" ? 404 : 400;
+
+    return res.status(statusCode).json({
+      success: false,
+      message: error.message || "Profile update failed",
     });
   }
 };
